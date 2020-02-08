@@ -106,3 +106,46 @@ public:
      }
 };
 ```
+7. 给定一个double类型的浮点数base和int类型的整数exponent。求base的exponent次方。
+保证base和exponent不同时为0
+```C++
+class Solution {
+public:
+    double Power(double base, int exponent) {
+        if(exponent==1){
+            return base;
+        }
+        if(exponent==0){
+            return 1;
+        }
+        double result = 0;
+        if (exponent<0){
+            result = unsignPower(base, -exponent);
+        }
+        else{
+            result = unsignPower(base, exponent);
+        }
+        if(exponent<0){
+            return 1./result;
+        }
+        return result;
+    }
+    double unsignPower(double base, unsigned int exponent){
+        if(exponent==1){
+            return base;
+        }
+        if (exponent==0){
+            return 1;
+        }
+        if (base==0){
+            return 0;
+        }
+        double res = unsignPower(base,exponent>>1);
+        res *= res;
+        if (exponent & (0x1)){
+            res *= base;
+        }
+        return res;
+    }
+};
+```
