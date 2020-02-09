@@ -76,3 +76,26 @@ class Solution:
         else:
             return False
 ```
+4. 输入一个整数数组，判断该数组是不是某二叉搜索树的后序遍历的结果。如果是则输出Yes,否则输出No。假设输入的数组的任意两个数字都互不相同。
+```python
+# -*- coding:utf-8 -*-
+class Solution:
+    def __init__(self):
+        self.flag = True
+    def VerifySquenceOfBST(self, sequence):
+        # write code here
+        if len(sequence)==0 and self.flag==True:
+            return False
+        else:
+            self.flag = False
+        if len(sequence)<=1:
+            return True
+        root = sequence[-1]
+        idx =0
+        while(sequence[idx]<root and idx<len(sequence)-1):
+            idx+=1
+        for i in range(idx,len(sequence)-1):
+            if sequence[i]<root:
+                return False
+        return self.VerifySquenceOfBST(sequence[:idx]) and self.VerifySquenceOfBST(sequence[idx:-1])
+```
